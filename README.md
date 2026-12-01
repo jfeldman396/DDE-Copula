@@ -39,3 +39,11 @@ Most source files are MATLAB functions, not external packages. Python rendering/
 The additional empirical, ordinal and uncertainty-initialization functions are necessary to regenerate results that previously had only saved outputs or partial interfaces. The uncertainty study uses its own original 50-step MAP initializer; it cannot be replaced by the revised shallow estimator. Shared fitting and sampling helpers are reused; dataset preparation and result analysis remain separate scripts.
 
 Representative complete fits and aggregate analyses were checked against the research outputs. See [REPRODUCTION_CHECKS.json](Results/Publication/REPRODUCTION_CHECKS.json) for the exact checks. The entire multi-thousand-fit study has not been rerun for packaging. Gaussian/posterior mixing limitations remain; completing a fixed budget is not convergence. Ordinal refits use the reported selected settings. Original schematic artwork is preserved separately from computed statistical results.
+
+For truncated-lasso RL sensitivity runs with the revised binary kernel and
+60-iteration tempering/VI warm-up, use `rl_tvi`; see
+[matched RL instructions](Scripts/DDE/RL_TVI.txt). The legacy `rl` option
+continues to reproduce the historical paper results.
+The [six-case paired pilot](Results/Publication/data/rl_tvi_pilot/RESULTS.txt)
+shows material MSE changes, including a first-layer ordering reversal at n=1000;
+it does not justify relabeling historical RL curves as matched-warm-up results.

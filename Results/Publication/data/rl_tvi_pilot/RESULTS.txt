@@ -1,0 +1,36 @@
+Matched tempering+VI truncated-lasso RL pilot (December 1, 2026)
+
+Six prespecified simulations: J100; n1000 and4000; replications1,2,3.
+Means below use the same three replications for all methods, include intercepts,
+and apply no pilot exclusions. All six archived DDE fits were eligible and retained.
+
+n      layer   original RL     RL tempering+VI   paper DDE (paired)
+1000   1       0.00959689      0.00556692         0.00751183
+1000   2       0.49686072      1.35445430         0.02444608
+4000   1       0.00526612      0.00364271         0.00254154
+4000   2       0.66200532      0.08509206         0.00522223
+
+Finding: the similar-MSE condition is not met. Every paired mean changes by
+more than the prespecified20% descriptive threshold. At n1000, RL-TVI beats
+the archived DDE first-layer MSE, reversing the pilot first-layer ordering.
+DDE retains substantially smaller second-layer MSE at both sample sizes;
+at n4000 DDE also retains smaller first-layer MSE.
+
+Recommendation: do not substitute this implementation for historical RL while
+retaining the old curves under its label. Keep the pilot as sensitivity evidence.
+A broader comparison is warranted before claiming the revised RL method has
+the same performance as historical RL. No full-study rerun was launched.
+
+Scope: only the binary kernel and tempering/VI schedules are shared with DDE.
+The original RL rank-Z and parameter-update code is preserved. Top proportions
+now use sampled binary states, and a fixed160-iteration budget replaces legacy
+early stopping so the60-iteration warm-up completes. Effects cannot be attributed
+to warm-up alone. CAVI numerical tolerances do not establish whole-fit convergence.
+The original fmincon iteration limit remains unchanged.
+
+DDE numbers are archived paper fits, not newly fitted or current CSP-averaging
+fits. Full-paper aggregate MSE is separately recorded in COMPARISON.json.
+Six replications cannot establish equivalence or conclusions for all J/n settings.
+Historical figures, manuscripts, and original results were not modified.
+
+Reproduction: Scripts/DDE/RL_TVI.txt; comparison: Scripts/DDE/summarize_rl_tvi.py.

@@ -790,6 +790,11 @@
       "sha256": "abb3fb7594d480c5b7c17472127d830498a833918d6e89abed7a5e710ebb726f"
     },
     {
+      "path": "Algorithms/get_SAEM_RL_TVI.m",
+      "sha256": "ceed96a12f20635584037cea09a1667d0400a7ff2867ba725fddddb6668a516d",
+      "bytes": 5180
+    },
+    {
       "path": "Algorithms/iVAE/train.py",
       "bytes": 4465,
       "sha256": "3950447a8833514c15ab5522f0b3e2a8cec05715cf7dc1978f65582232b0d326"
@@ -851,8 +856,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3481,
-      "sha256": "17bedb4eb4b011cd6c99530161f87892c3a0f40c5958c0db275dd2bc1ff4d4b0"
+      "bytes": 3977,
+      "sha256": "68a34ffaf210a46f580fe896a6f0b557fb6ccb94368c1c0328bfcbf3bee6f79d"
     },
     {
       "path": "Results/B5_analysis.mat",
@@ -1130,6 +1135,36 @@
       "sha256": "2d76e8fa088358d848304ccf351cd8cf7565993a985e8a6a385f20c614323648"
     },
     {
+      "path": "Results/Publication/data/rl_tvi_pilot/COMPARISON.json",
+      "sha256": "35470229b974923a54f40fd7ebf55f66bcfd3b8cb50fbe9ba5ee9759643f4186",
+      "bytes": 5953
+    },
+    {
+      "path": "Results/Publication/data/rl_tvi_pilot/PAIRED_MSE.csv",
+      "sha256": "039557399e8d22595057bf25134b45cf4c8c0cfb1d755044297d210012103335",
+      "bytes": 1331
+    },
+    {
+      "path": "Results/Publication/data/rl_tvi_pilot/PROTOCOL.json",
+      "sha256": "0c5b392029f016b75e8af70c558dc7e310c272196fc2ba6c4b45b0b868a837b3",
+      "bytes": 2235
+    },
+    {
+      "path": "Results/Publication/data/rl_tvi_pilot/RESULTS.txt",
+      "sha256": "63565858d02b8ab1ad11400a6b9ab0b39693c2d65ff9d5cc92a6467f27d7f20c",
+      "bytes": 2131
+    },
+    {
+      "path": "Results/Publication/data/rl_tvi_pilot/SOURCE_VALIDATION.json",
+      "sha256": "dd04e02badabfdfe5cb98eece52514f065af72683cd4c4f79a8446f0dcb81155",
+      "bytes": 258
+    },
+    {
+      "path": "Results/Publication/data/rl_tvi_pilot/VALIDATION.json",
+      "sha256": "8c61b883048cfe6f512f75d4cea5c3d7326097b1be5f8bd7f2d3be6ff0464764",
+      "bytes": 1361
+    },
+    {
       "path": "Results/Publication/data/uncertainty/ACTIVE_DIMENSION_PROBABILITIES.csv",
       "bytes": 1338,
       "sha256": "1821316b52aae1916d98378bf615d010e270172fa7c4785dc071503aa9ef4461"
@@ -1320,6 +1355,11 @@
       "sha256": "0271b531a5d5089114298b1560f9d461a774b2817efc8c454427c4eec972c7f0"
     },
     {
+      "path": "Scripts/DDE/RL_TVI.txt",
+      "sha256": "d0e090222bdc4e98c6a521efdc54b2fc4df44866e0657c41c0f901783c733d40",
+      "bytes": 1607
+    },
+    {
       "path": "Scripts/DDE/analysis/README.txt",
       "bytes": 2139,
       "sha256": "11fc718278f532139d15f884252caef38bf1521e5d3547a04354904779aeb2ed"
@@ -1386,8 +1426,18 @@
     },
     {
       "path": "Scripts/DDE/run_revision_case.m",
-      "bytes": 5109,
-      "sha256": "b62e0cd768a8f1c6fd2eca8aaef0dd40ce10ef9e8bdce096edca61598e02f89a"
+      "bytes": 5342,
+      "sha256": "cdaa02e1991ff69d445e00099cd68288e2e7053176d2113f0537571f61520811"
+    },
+    {
+      "path": "Scripts/DDE/run_rl_tvi_case.m",
+      "sha256": "efc8f950c523c4bb8ae824d5336addd9ad41dd54eefbdcf332d7115ab7bdc444",
+      "bytes": 2390
+    },
+    {
+      "path": "Scripts/DDE/run_rl_tvi_pilot.m",
+      "sha256": "0e5987f7b7434a1bf8f9250ed6f92fbfe5564245261d74ec020e39f04541126e",
+      "bytes": 424
     },
     {
       "path": "Scripts/DDE/run_survey_case.m",
@@ -1403,6 +1453,11 @@
       "path": "Scripts/DDE/stage_dde_sources.m",
       "bytes": 1165,
       "sha256": "6937be63be38501a9c553ee9204e63fe6fa386628e05f87c11598eca41b7c099"
+    },
+    {
+      "path": "Scripts/DDE/summarize_rl_tvi.py",
+      "sha256": "4ac30f648a1318e4d0a5275aa88daa85b6d2ca24f964af4202e8fc152477a98c",
+      "bytes": 3470
     },
     {
       "path": "Scripts/Deeper_Sims.m",

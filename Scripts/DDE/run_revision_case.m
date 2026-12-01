@@ -1,6 +1,6 @@
 function endpoint=run_revision_case(study,J,N,rep,method,out,limit)
 % Fresh case -> input generation -> fitting -> scored portable endpoint.
-% study: shallow (map/vi/tempering), comparator (rl/poisson), deep (map).
+% study: shallow (map/vi/tempering), comparator (rl/rl_tvi/poisson), deep (map).
 % LIMIT is for smoke checks only; omitted uses the original full budget.
 assert(ismember(study,{'shallow','comparator','deep'}));
 assert(java.io.File(out).isAbsolute()&&~isfolder(out)&&~isfile(out));
@@ -31,8 +31,8 @@ if strcmp(study,'shallow')
   endpoint.MSE1=mean((endpoint.B1-endpoint.truth1).^2,'all');endpoint.MSE2=mean((endpoint.B2-endpoint.truth2).^2,'all');
  end
 elseif strcmp(study,'comparator')
- assert(nargin<7,'Comparators have fixed original budgets; no shortened-limit override.');
- assert(ismember(method,{'rl','poisson'}));
+ assert(nargin<7,'Comparators use their specified full budgets; no shortened-limit override.');
+ assert(ismember(method,{'rl','rl_tvi','poisson'}));
  % Generate the exact paired input via the same fresh lsa_input path as MAP.
  root=fullfile(repo,'Algorithms','DDE');source=fullfile(out,'source');mkdir(source);stage_dde_sources(root,source,false);
  addpath(fullfile(repo,'Utilities'));addpath(genpath(fullfile(source,'CopDDE')));addpath(fullfile(source,'cavi'),'-begin');cd(source);
@@ -40,7 +40,12 @@ elseif strcmp(study,'comparator')
  copyfile(fullfile(source,'cavi','truth','*.mat'),fullfile('results','paper_cp_comparison'));
  record=lsa_input(J,N,rep);assert(isequal(size(record.initial.B1),[J 16])&&isequal(size(record.initial.B2),[15 6]),'DDE:PairedWidths','Fresh input is not native 15/5; do not force different widths.');
  inputFile=fullfile(out,'input.mat');save(inputFile,'record','-v7.3');cd(oldcwd);
- r=run_native15_5_case(inputFile,method,fullfile(out,'fit'));
+ if strcmp(method,'rl_tvi')
+  v=run_rl_tvi_case(inputFile,fullfile(out,'fit'));
+  r=struct('metrics',struct('B1_aligned',v.B1_aligned,'B2_aligned',v.B2_aligned),'native',struct('seconds',v.seconds));
+ else
+  r=run_native15_5_case(inputFile,method,fullfile(out,'fit'));
+ end
  endpoint.complete=true;endpoint.eligible=true;endpoint.native15_5=true;
  endpoint.B1=r.metrics.B1_aligned;endpoint.B2=r.metrics.B2_aligned;
  t=load(fullfile(repo,'Algorithms','Native15_5','frozen','truth',sprintf('truth_J%d.mat',J)),'truth');

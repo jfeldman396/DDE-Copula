@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "fresh_inputs_match_saved": 6,
+  "cases": [
+    {
+      "n": 1000,
+      "replication": 1,
+      "initial_parameters_identical": true,
+      "iterations": 160,
+      "schedules_verified": true,
+      "independent_MSE_verified": true
+    },
+    {
+      "n": 1000,
+      "replication": 2,
+      "initial_parameters_identical": true,
+      "iterations": 160,
+      "schedules_verified": true,
+      "independent_MSE_verified": true
+    },
+    {
+      "n": 1000,
+      "replication": 3,
+      "initial_parameters_identical": true,
+      "iterations": 160,
+      "schedules_verified": true,
+      "independent_MSE_verified": true
+    },
+    {
+      "n": 4000,
+      "replication": 1,
+      "initial_parameters_identical": true,
+      "iterations": 160,
+      "schedules_verified": true,
+      "independent_MSE_verified": true
+    },
+    {
+      "n": 4000,
+      "replication": 2,
+      "initial_parameters_identical": true,
+      "iterations": 160,
+      "schedules_verified": true,
+      "independent_MSE_verified": true
+    },
+    {
+      "n": 4000,
+      "replication": 3,
+      "initial_parameters_identical": true,
+      "iterations": 160,
+      "schedules_verified": true,
+      "independent_MSE_verified": true
+    }
+  ],
+  "rank_consistency": "asserted by MATLAB runner for each completed fit",
+  "historical_results_unchanged": true
+}

@@ -1,0 +1,29 @@
+TRUNCATED-LASSO RL WITH MATCHED TEMPERING AND VI
+
+For new matched-warm-up sensitivity runs, use method 'rl_tvi':
+ addpath('Scripts/DDE');
+ run_revision_case('comparator',100,1000,1,'rl_tvi','/new/absolute/output');
+
+To regenerate the six prespecified pilot cases from fresh synthetic inputs:
+ run_rl_tvi_pilot('/new/absolute/pilot');
+
+For a saved native15/5 input containing record:
+ run_rl_tvi_case('/absolute/input.mat','/new/absolute/output');
+
+This variant reuses DDE's full_cavi_binary, saved block sizes, one sweep,
+randomized sequential blocks, both VI layers, cms_beta(t,true) (.7 to 1
+by iteration30), and lambda=min(1,(t-1)/59). Warm-up is60 iterations.
+After warm-up the binary step uses exact block conditionals.
+It retains original RL rank-Z augmentation, fmincon truncated-lasso CM,
+penalty n^.25, tau=max(.3,3*n^(-.3)), and independent RL initialization
+seed data_seed+700000. Top proportions use the sampled binary states.
+The fixed budget is160 iterations; the original early-stop test is disabled
+so it cannot end during warm-up. There is no CSP or dimension pruning.
+This matches the binary kernel and warm-up, not every part of DDE's estimator.
+Final first-layer coefficients are normalized using final-Z mean and SD,
+then evaluated on the same native15/5 grids including intercepts.
+
+The legacy 'rl' method remains available to reproduce historical figures.
+Those figures are not relabeled as results of this new variant. The pilot
+uses J100, n1000/4000, replications1/2/3, without trimming or replacement.
+Six cases assess sensitivity, not statistical equivalence across all settings.

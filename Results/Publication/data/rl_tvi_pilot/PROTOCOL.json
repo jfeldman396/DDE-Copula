@@ -1,0 +1,52 @@
+{
+  "scope": "Matched binary kernel and tempering/VI warm-up pilot, not penalty-only comparison",
+  "cases": [
+    {
+      "J": 100,
+      "n": 1000,
+      "replication": 1
+    },
+    {
+      "J": 100,
+      "n": 1000,
+      "replication": 2
+    },
+    {
+      "J": 100,
+      "n": 1000,
+      "replication": 3
+    },
+    {
+      "J": 100,
+      "n": 4000,
+      "replication": 1
+    },
+    {
+      "J": 100,
+      "n": 4000,
+      "replication": 2
+    },
+    {
+      "J": 100,
+      "n": 4000,
+      "replication": 3
+    }
+  ],
+  "selection": "First three replication IDs at each prespecified sample size; no outcome selection or exclusion",
+  "budget": 160,
+  "warmup": 60,
+  "tempering": "cms_beta(t,true), .7 to 1 over 30 iterations",
+  "VI": "full_cavi_binary; lambda=(t-1)/59 capped at1, both VI layers enabled; saved input blocks",
+  "unchanged": "Rank-Z augmentation, truncated-lasso objective and original fmincon settings, initial parameters and penalties, final mean0 variance1 normalization",
+  "necessary_changes": "Sample top-layer proportions from updated binary states; fixed160 iterations so original early stopping cannot terminate warm-up",
+  "decision": "Report paired per-replication and pooled B1/B2 MSE, relative shifts, and baseline full-cohort MSE; small pilot cannot prove equivalence; no automatic full rerun",
+  "historical_results": "Immutable; never relabel historical estimates as TVI results",
+  "screening_rule": "Flag a paired mean MSE change exceeding20% in either layer at either n, or a reversal relative to published MAP MSE; descriptive sensitivity rule, not an equivalence test.",
+  "base_commit": "cfab9048b795e48cf40b1a50c42923a8ca0e3505",
+  "source_hashes": {
+    "Algorithms/get_SAEM_RL_TVI.m": "ceed96a12f20635584037cea09a1667d0400a7ff2867ba725fddddb6668a516d",
+    "Algorithms/DDE/cavi/full_cavi_binary.m": "21fe64bea00eca1864428b6d3504eafe962afb64abfd7e5054d63865db902334",
+    "Algorithms/DDE/CopDDE/ConditionalVIPilot/cms_beta.m": "85f5af9609490bea07d5e9ed6fbee896c52725ec15d36f5d56df5dffea9f8005"
+  },
+  "comparison_added": "User requested paired DDE copula MSE as well; use the six archived paper MAP replications and retain eligibility/retention flags alongside full-paper means."
+}
