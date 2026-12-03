@@ -416,8 +416,8 @@
     },
     {
       "path": "Algorithms/DDE/cavi/full_cavi_fit.m",
-      "bytes": 6724,
-      "sha256": "e7340571f535187a108c384aebaf96e6e4dbced8e2b44188edd02c4ea2b2c93d"
+      "bytes": 8043,
+      "sha256": "3b918c3a411604b262fa9ea5ab072b06293fdceb81aef06d74880897946bc59b"
     },
     {
       "path": "Algorithms/DDE/cavi/pilot_mix.m",
@@ -431,8 +431,18 @@
     },
     {
       "path": "Algorithms/DDE/cavi/r1tune_config.m",
-      "bytes": 660,
-      "sha256": "647de8e3df61265e1d27261d49a2d79138d64bd02084d8aa25aa1faddee124c3"
+      "bytes": 894,
+      "sha256": "92d40acf925db5a917c7a9fab4a1971116852468072023860aeed5cf33487df0"
+    },
+    {
+      "path": "Algorithms/DDE/cavi/tlp_cm.m",
+      "bytes": 1815,
+      "sha256": "c18a44f3031c4b9926707ba8f37583457e70533908b47e36ed28eea763414124"
+    },
+    {
+      "path": "Algorithms/DDE/cavi/tlp_cm_value.m",
+      "bytes": 612,
+      "sha256": "9d9ad09fef75f85ee65546bf834093bca7419d3f8768bb4f72fc6aea1fcd2678"
     },
     {
       "path": "Algorithms/DDE/cavi/truth/truth_J100.mat",
@@ -856,8 +866,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3977,
-      "sha256": "68a34ffaf210a46f580fe896a6f0b557fb6ccb94368c1c0328bfcbf3bee6f79d"
+      "bytes": 3956,
+      "sha256": "4ab1f6ca3ba440bd8a5218783931987f04665b2d9935df51861ea7ae7d37951d"
     },
     {
       "path": "Results/B5_analysis.mat",
@@ -1135,6 +1145,21 @@
       "sha256": "2d76e8fa088358d848304ccf351cd8cf7565993a985e8a6a385f20c614323648"
     },
     {
+      "path": "Results/Publication/data/rl_shared_engine_validation/PILOTS.json",
+      "bytes": 1306,
+      "sha256": "2642c1af0c8ff2b046ab5cc317d1c3f1da5d5aa437080030f4c7c35b83e0b02c"
+    },
+    {
+      "path": "Results/Publication/data/rl_shared_engine_validation/PROTOCOL.json",
+      "bytes": 1164,
+      "sha256": "4ed7fc1ffead3c933d387005920c96c5f305f499a659a5a369a7a21bb4c4b80f"
+    },
+    {
+      "path": "Results/Publication/data/rl_shared_engine_validation/VALIDATION.json",
+      "bytes": 372,
+      "sha256": "6269dfc07ffc847540226130b70c073250d55f31c119b8e4e45c98c4de11f892"
+    },
+    {
       "path": "Results/Publication/data/rl_tvi_pilot/COMPARISON.json",
       "sha256": "35470229b974923a54f40fd7ebf55f66bcfd3b8cb50fbe9ba5ee9759643f4186",
       "bytes": 5953
@@ -1356,8 +1381,8 @@
     },
     {
       "path": "Scripts/DDE/RL_TVI.txt",
-      "sha256": "d0e090222bdc4e98c6a521efdc54b2fc4df44866e0657c41c0f901783c733d40",
-      "bytes": 1607
+      "bytes": 2202,
+      "sha256": "012ed670a9feb908f06f4c3ebafa8d70197a65dc505b532f60b91b6a59e92fb5"
     },
     {
       "path": "Scripts/DDE/analysis/README.txt",
@@ -1410,6 +1435,11 @@
       "sha256": "0a745f1dd5b2a5b0786b9e906f8a5c7b9e8441863449b795841834f638be067f"
     },
     {
+      "path": "Scripts/DDE/check_rl_shared_engine.m",
+      "bytes": 5523,
+      "sha256": "b72865126c826ff01b66f5d3a11eaca06115bde073287b54eb9b27d721734787"
+    },
+    {
       "path": "Scripts/DDE/create_deep_nofloor_input.m",
       "bytes": 2592,
       "sha256": "3c59ffda4ed570957e7557602d36acaeff13076de5d831940cba1d5a6e9ca967"
@@ -1431,8 +1461,8 @@
     },
     {
       "path": "Scripts/DDE/run_rl_tvi_case.m",
-      "sha256": "efc8f950c523c4bb8ae824d5336addd9ad41dd54eefbdcf332d7115ab7bdc444",
-      "bytes": 2390
+      "bytes": 2574,
+      "sha256": "531a20d0eff803f87d5fc2ac8f1da8c72656a6f7b49a1305eeee2a27ab7e77dd"
     },
     {
       "path": "Scripts/DDE/run_rl_tvi_pilot.m",
@@ -1458,6 +1488,11 @@
       "path": "Scripts/DDE/summarize_rl_tvi.py",
       "sha256": "4ac30f648a1318e4d0a5275aa88daa85b6d2ca24f964af4202e8fc152477a98c",
       "bytes": 3470
+    },
+    {
+      "path": "Scripts/DDE/tests/baseline_full_cavi_fit.m",
+      "bytes": 6733,
+      "sha256": "e4fbe9e410752ed67e77a7cc37a863343957ff1c19aa194255011b4843197459"
     },
     {
       "path": "Scripts/Deeper_Sims.m",

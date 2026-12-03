@@ -40,10 +40,10 @@ The additional empirical, ordinal and uncertainty-initialization functions are n
 
 Representative complete fits and aggregate analyses were checked against the research outputs. See [REPRODUCTION_CHECKS.json](Results/Publication/REPRODUCTION_CHECKS.json) for the exact checks. The entire multi-thousand-fit study has not been rerun for packaging. Gaussian/posterior mixing limitations remain; completing a fixed budget is not convergence. Ordinal refits use the reported selected settings. Original schematic artwork is preserved separately from computed statistical results.
 
-For truncated-lasso RL sensitivity runs with the revised binary kernel and
-60-iteration tempering/VI warm-up, use `rl_tvi`; see
-[matched RL instructions](Scripts/DDE/RL_TVI.txt). The legacy `rl` option
-continues to reproduce the historical paper results.
-The [six-case paired pilot](Results/Publication/data/rl_tvi_pilot/RESULTS.txt)
-shows material MSE changes, including a first-layer ordering reversal at n=1000;
-it does not justify relabeling historical RL curves as matched-warm-up results.
+For the truncated-lasso comparison using the shared DDE Copula engine,
+use `rl_tvi`; see [RL instructions](Scripts/DDE/RL_TVI.txt).
+It shares initialization, collapsed-maxima sampling, tempering and VI,
+likelihood averaging, variance updates and stopping. Only the loading
+penalty machinery changes to fixed truncated lasso.
+The legacy `rl` option and archived pilot results are preserved as historical
+results; they do not represent the corrected shared-engine comparison.

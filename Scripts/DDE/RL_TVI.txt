@@ -1,29 +1,38 @@
-TRUNCATED-LASSO RL WITH MATCHED TEMPERING AND VI
+TRUNCATED-LASSO RL USING THE SHARED DDE COPULA ENGINE
 
-For new matched-warm-up sensitivity runs, use method 'rl_tvi':
+For the corrected penalty comparison, use method 'rl_tvi':
  addpath('Scripts/DDE');
  run_revision_case('comparator',100,1000,1,'rl_tvi','/new/absolute/output');
-
-To regenerate the six prespecified pilot cases from fresh synthetic inputs:
- run_rl_tvi_pilot('/new/absolute/pilot');
 
 For a saved native15/5 input containing record:
  run_rl_tvi_case('/absolute/input.mat','/new/absolute/output');
 
-This variant reuses DDE's full_cavi_binary, saved block sizes, one sweep,
-randomized sequential blocks, both VI layers, cms_beta(t,true) (.7 to 1
-by iteration30), and lambda=min(1,(t-1)/59). Warm-up is60 iterations.
-After warm-up the binary step uses exact block conditionals.
-It retains original RL rank-Z augmentation, fmincon truncated-lasso CM,
-penalty n^.25, tau=max(.3,3*n^(-.3)), and independent RL initialization
-seed data_seed+700000. Top proportions use the sampled binary states.
-The fixed budget is160 iterations; the original early-stop test is disabled
-so it cannot end during warm-up. There is no CSP or dimension pruning.
-This matches the binary kernel and warm-up, not every part of DDE's estimator.
-Final first-layer coefficients are normalized using final-Z mean and SD,
-then evaluated on the same native15/5 grids including intercepts.
+The runner calls full_cavi_fit with loading_penalty='tlp'. It uses exactly
+input.initial, the DDE binary blocks and seeded updates, cma_column with two
+sequential collapsed-maxima sweeps, the tempering/VI schedule, Gaussian and
+logistic likelihood accumulation, variance update, top-probability clipping,
+coefficient bounds and thresholding, and lsa_stop stabilization rule.
+Warm-up is60 iterations; accumulation starts81; rho=1 through90 and
+rho=(t-89)^(-.7) thereafter. The maximum is160 iterations; stabilization may
+stop earlier. The numerical loading tolerance is1e-6 and cap1000.
 
-The legacy 'rl' method remains available to reproduce historical figures.
-Those figures are not relabeled as results of this new variant. The pilot
-uses J100, n1000/4000, replications1/2/3, without trimming or replacement.
-Six cases assess sensitivity, not statistical equivalence across all settings.
+Only the penalty machinery changes: fixed lambda=n^.25,
+tau=max(.3,3*n^(-.3)), penalty=lambda*sum(min(abs(slopes),tau)); intercepts
+are unpenalized. TLP uses majorization with the shared bounded convex loading
+solvers, with a cumulative1000-iteration cap. Every CM step checks that the
+actual capped-penalty objective does not increase. Diagnostics concern local
+surrogate stationarity, not a globally optimal nonconvex fit. There are no CSP
+sticks, scales, allocations, or allocation-dependent gates in this branch;
+all candidate latent coordinates remain available. Realized fitted states
+and stopping times can differ because the penalties differ.
+
+Final first-layer coefficients use the same mean-zero/variance-one latent
+margin normalization and alignment. Native15/5 grids include intercepts:
+B1 is Jx16 and B2 is15x6. Full-study figures use the agreed method-specific
+eligibility and upper-IQR trimming; interim paired summaries are untrimmed.
+
+Historical 'rl' and archived Dec1 pilot results remain historical. Neither
+those results nor the earlier Dec3 elementwise-Gibbs runs represent this
+shared-engine comparison. No old RL fit is reused in the corrected study.
+The three validation pilots are implementation checks, not a claim of
+statistical equivalence or improved MSE.

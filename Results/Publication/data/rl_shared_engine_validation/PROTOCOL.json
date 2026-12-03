@@ -1,0 +1,21 @@
+{
+  "status": "Engine and three full-length pilots validated; 1800-case study restarting",
+  "cases": 1800,
+  "workers": 8,
+  "threads_per_worker": 1,
+  "old_results_reused": 0,
+  "engine": "full_cavi_fit",
+  "initialization": "Exact saved DDE input.initial; no Normal_init_v2 rerun",
+  "rank_sampler": "cma_column, 2 sequential sweeps, same seeded stage as DDE",
+  "binary_sampler": "full_cavi_binary, same blocks, layer order and seeded stage",
+  "warmup": 60,
+  "SA_start": 81,
+  "rho": "1 through90; (t-89)^(-.7) thereafter",
+  "iterations": "shared stabilization; cap160",
+  "variance": "same DDE conditional update: (1+.5*beta*RSS)/(2+.5*beta*n)",
+  "penalty": "n^.25*sum(min(abs(nonintercept),max(.3,3*n^(-.3))))",
+  "optimizer": "Shared bounded loading solvers; TLP majorization; tolerance1e-6 and cumulative1000 iteration cap",
+  "penalty_specific_difference": "No CSP draws, scales, allocations or allocation gating under fixed TLP; candidate features remain available. No other engine branches changed.",
+  "scoring": "native15/5 including intercepts; upper IQR trimming; existing MAP eligibility; same Overleaf names",
+  "validated_pilots_reused": 3
+}

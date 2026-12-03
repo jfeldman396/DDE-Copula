@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "CSP_unchanged_95_iterations": true,
+  "binary_and_collapsed_maxima_exact_replay": true,
+  "missing_rank_data": true,
+  "variance_update_exact_replay": true,
+  "objective_max_error": 4.263256414560601e-14,
+  "TLPCM_nonincreasing": true,
+  "TLP_resume_exact": true,
+  "incompatible_checkpoint_rejected": true,
+  "shared_schedule_and_stopping": true
+}

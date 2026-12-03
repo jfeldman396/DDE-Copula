@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "pilots": [
+    {
+      "case_id": "rl_tvi_J50_n01000_r002",
+      "MSE1": 0.06425391156041688,
+      "MSE2": 7.352987028109328,
+      "iterations": 160,
+      "seconds": 54.57042075,
+      "initial_exact": true,
+      "all_schedule_checks": true,
+      "all_CM_objectives_nonincreasing": true,
+      "nonconverged_row_updates": 0,
+      "final_nonconverged_rows": 0,
+      "final_scaled_residual": 8.996060321855795e-07
+    },
+    {
+      "case_id": "rl_tvi_J100_n01000_r001",
+      "MSE1": 0.0064913985767317064,
+      "MSE2": 0.06470044290329768,
+      "iterations": 160,
+      "seconds": 101.59902345833333,
+      "initial_exact": true,
+      "all_schedule_checks": true,
+      "all_CM_objectives_nonincreasing": true,
+      "nonconverged_row_updates": 0,
+      "final_nonconverged_rows": 0,
+      "final_scaled_residual": 8.014938240961827e-07
+    },
+    {
+      "case_id": "rl_tvi_J150_n00500_r001",
+      "MSE1": 0.013456578149149244,
+      "MSE2": 0.46581170101235,
+      "iterations": 160,
+      "seconds": 142.70575770833332,
+      "initial_exact": true,
+      "all_schedule_checks": true,
+      "all_CM_objectives_nonincreasing": true,
+      "nonconverged_row_updates": 0,
+      "final_nonconverged_rows": 0,
+      "final_scaled_residual": 9.74904216023718e-07
+    }
+  ]
+}
