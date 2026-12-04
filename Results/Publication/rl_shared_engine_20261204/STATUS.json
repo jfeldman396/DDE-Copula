@@ -1,0 +1,16 @@
+{
+  "status": "complete_visually_verified",
+  "RL_fits": 1800,
+  "new_RL_fits": 1797,
+  "failed_cases": [],
+  "selection": "MAP correct-dimension eligibility; upper Q3+1.5 IQR trimming within every method/J/n/layer; identical retained runs for MSE and heatmaps",
+  "reused_RL_pilot": 3,
+  "grid": [
+    15,
+    5
+  ],
+  "historical_DDE_Poisson_preserved": true,
+  "corrected_shared_engine_pilots": 3,
+  "visual_review": "All 12 final PDFs rendered with Poppler and inspected for labels, legends, ticks, panels and colorbars.",
+  "DDE_and_Poisson_72_summary_rows_unchanged": true
+}
